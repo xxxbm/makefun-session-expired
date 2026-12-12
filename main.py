@@ -27,7 +27,8 @@ def write_line(text: str) -> Path:
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= MAX_CHARS, len(LINE)
+    if not 1 <= len(LINE) <= MAX_CHARS:
+        raise ValueError(f"line is {len(LINE)} chars, limit is {MAX_CHARS}")
     write_line(LINE)
     print(LINE)
 
